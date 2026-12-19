@@ -1,0 +1,7 @@
+# keep generated data and logs byte-identical across platforms (data_version = SHA-256 of data/train.csv)
+*.csv -text
+*.json -text
+reports/*.md text eol=lf
+docs/*.md text eol=lf
+*.joblib binary
+*.pt binary
