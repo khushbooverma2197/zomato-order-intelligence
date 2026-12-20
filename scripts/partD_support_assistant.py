@@ -93,8 +93,8 @@ def triage_eval(sample, prompt):
                         "precision": precision_score(y, p, labels=LABELS, average=None, zero_division=0),
                         "recall": recall_score(y, p, labels=LABELS, average=None, zero_division=0),
                         "support": [int((y == l).sum()) for l in LABELS]})
-    cols = LABELS + (["INVALID"] if invalid else [])
-    cm = pd.DataFrame(confusion_matrix(y, p, labels=cols)[:len(LABELS)], index=[f"true {l}" for l in LABELS], columns=cols)
+    cm = pd.DataFrame(confusion_matrix(y, p, labels=LABELS), index=[f"true {l}" for l in LABELS], columns=LABELS)
+    per["invalid outputs"] = [int(((y == l) & (p == "INVALID")).sum()) for l in LABELS]
     return acc, invalid, per, cm, raws
 
 
@@ -143,7 +143,7 @@ def main():
     for name in res:
         rep.h(f"{name}: per-class precision / recall", 3)
         rep.table(res[name][2])
-        rep.h(f"{name}: confusion matrix (rows = true, columns = predicted)", 3)
+        rep.h(f"{name}: 6 x 6 confusion matrix (rows = true, columns = predicted; invalid outputs are counted in the table above, not here)", 3)
         rep.table(res[name][3], index=True)
     a0, a1 = res["zero-shot"][0], res["few-shot"][0]
     i0, i1 = res["zero-shot"][1], res["few-shot"][1]

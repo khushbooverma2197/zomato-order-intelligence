@@ -15,41 +15,41 @@ Prompts: `prompts/triage_zero_shot.txt`, `prompts/triage_few_shot.txt` (role, ta
 
 ### zero-shot: per-class precision / recall
 
-| label | precision | recall | support |
-|---|---|---|---|
-| delivery_delay | 1.0000 | 1.0000 | 18 |
-| refund | 1.0000 | 0.8462 | 13 |
-| wrong_item | 1.0000 | 1.0000 | 18 |
-| payment_failure | 1.0000 | 0.7391 | 23 |
-| food_quality | 1.0000 | 1.0000 | 15 |
-| account | 1.0000 | 1.0000 | 13 |
+| label | precision | recall | support | invalid outputs |
+|---|---|---|---|---|
+| delivery_delay | 1.0000 | 1.0000 | 18 | 0 |
+| refund | 1.0000 | 0.8462 | 13 | 2 |
+| wrong_item | 1.0000 | 1.0000 | 18 | 0 |
+| payment_failure | 1.0000 | 0.7391 | 23 | 6 |
+| food_quality | 1.0000 | 1.0000 | 15 | 0 |
+| account | 1.0000 | 1.0000 | 13 | 0 |
 
 
-### zero-shot: confusion matrix (rows = true, columns = predicted)
+### zero-shot: 6 x 6 confusion matrix (rows = true, columns = predicted; invalid outputs are counted in the table above, not here)
 
-| index | delivery_delay | refund | wrong_item | payment_failure | food_quality | account | INVALID |
-|---|---|---|---|---|---|---|---|
-| true delivery_delay | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
-| true refund | 0 | 11 | 0 | 0 | 0 | 0 | 2 |
-| true wrong_item | 0 | 0 | 18 | 0 | 0 | 0 | 0 |
-| true payment_failure | 0 | 0 | 0 | 17 | 0 | 0 | 6 |
-| true food_quality | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
-| true account | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| index | delivery_delay | refund | wrong_item | payment_failure | food_quality | account |
+|---|---|---|---|---|---|---|
+| true delivery_delay | 18 | 0 | 0 | 0 | 0 | 0 |
+| true refund | 0 | 11 | 0 | 0 | 0 | 0 |
+| true wrong_item | 0 | 0 | 18 | 0 | 0 | 0 |
+| true payment_failure | 0 | 0 | 0 | 17 | 0 | 0 |
+| true food_quality | 0 | 0 | 0 | 0 | 15 | 0 |
+| true account | 0 | 0 | 0 | 0 | 0 | 13 |
 
 
 ### few-shot: per-class precision / recall
 
-| label | precision | recall | support |
-|---|---|---|---|
-| delivery_delay | 1.0000 | 1.0000 | 18 |
-| refund | 1.0000 | 1.0000 | 13 |
-| wrong_item | 0.7500 | 1.0000 | 18 |
-| payment_failure | 1.0000 | 1.0000 | 23 |
-| food_quality | 1.0000 | 0.6000 | 15 |
-| account | 1.0000 | 1.0000 | 13 |
+| label | precision | recall | support | invalid outputs |
+|---|---|---|---|---|
+| delivery_delay | 1.0000 | 1.0000 | 18 | 0 |
+| refund | 1.0000 | 1.0000 | 13 | 0 |
+| wrong_item | 0.7500 | 1.0000 | 18 | 0 |
+| payment_failure | 1.0000 | 1.0000 | 23 | 0 |
+| food_quality | 1.0000 | 0.6000 | 15 | 0 |
+| account | 1.0000 | 1.0000 | 13 | 0 |
 
 
-### few-shot: confusion matrix (rows = true, columns = predicted)
+### few-shot: 6 x 6 confusion matrix (rows = true, columns = predicted; invalid outputs are counted in the table above, not here)
 
 | index | delivery_delay | refund | wrong_item | payment_failure | food_quality | account |
 |---|---|---|---|---|---|---|
