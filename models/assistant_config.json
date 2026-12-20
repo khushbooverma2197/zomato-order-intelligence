@@ -1,0 +1,8 @@
+{
+ "retriever": "hybrid",
+ "similarity_threshold": 0.3,
+ "context_docs": 3,
+ "embedder": "TF-IDF (dense stand-in)",
+ "llm": "deterministic stub",
+ "reranker": "unavailable (row d = row c)"
+}
